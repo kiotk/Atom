@@ -1,0 +1,20 @@
+{
+    "engine_name": "AtomEngine",
+    "Version": "0.1.0.0",
+    "BuildNumber": 0,
+    "display_version": "00.00",
+    "version": "4.2.0",
+    "api_versions": {
+        "framework": "1.2.1"
+    },
+    "file_version": 2,
+    "copyright_year": 2025,
+    "build": 0,
+    "external_subdirectories": [
+        "Atom",
+        "AtomGems/ImGui",
+        "AtomGems/AudioSystem",
+        "AtomGems/Profiler",
+        "AtomGems/LmbrCentral"
+    ]
+}

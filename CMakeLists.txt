@@ -89,7 +89,6 @@ list(APPEND CMAKE_MESSAGE_INDENT "  ")
 add_engine_json_external_subdirectories()
 
 if(NOT INSTALLED_ENGINE)
-    add_subdirectory(Assets)
     add_subdirectory(AtomEngine)
 
     # Invoke add_subdirectory on all external subdirectories

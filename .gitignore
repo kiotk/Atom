@@ -5,3 +5,5 @@
 /[Bb]uild/
 /3rdParty/
 !cmake/3rdParty/
+/examples/**/build/
+/examples/**/imgui.ini

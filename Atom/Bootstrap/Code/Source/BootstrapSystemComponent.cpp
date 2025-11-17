@@ -367,10 +367,13 @@ namespace AZ
                     UpdateCVarsFromCommandLine();
 
                     AzFramework::WindowStyleMasks masks{};
+
+                    #if defined(AZ_PLATFORM_LINUX)
                     if (r_resizable)
                     {
                         masks.m_platformAgnosticStyleMask |= AzFramework::WindowStyleMasks::WINDOW_STYLE_RESIZEABLE;
                     }
+                    #endif
 
                     m_nativeWindow = AZStd::make_unique<AzFramework::NativeWindow>(
                         projectTitle.c_str(), AzFramework::WindowGeometry(0, 0, r_width, r_height), masks);

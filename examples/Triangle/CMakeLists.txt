@@ -1,24 +1,27 @@
 # Windows
 # -MSVC-
 # cd .\examples\Triangle\
-# cmake -B build -S .
-# cmake --build build --config Release
-# .\build\Release\Triangle.exe --regset="/Amazon/AzCore/Bootstrap/wait_for_connect=0"
+# cmake -B build -S . -DATOM_CONFIG=Debug
+# cmake --build build --config Debug
+# .\build\Debug\Triangle.exe
 
 # -CLANG-
 # Open "x64 Native Tools Command Prompt for VS"
 # cd .\examples\Triangle\
 # cmake -B build -S . -G Ninja -DCMAKE_C_COMPILER="C:/Program Files/LLVM/bin/clang.exe" -DCMAKE_CXX_COMPILER="C:/Program Files/LLVM/bin/clang++.exe" -DCMAKE_BUILD_TYPE=Debug
-# cmake --build build --config Release
-# .\build\Triangle.exe --regset="/Amazon/AzCore/Bootstrap/wait_for_connect=0"
+# cmake --build build --config Debug
+# .\build\Triangle.exe
 
 # Linux
 # cd examples/Triangle
-# cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+# cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DATOM_CONFIG=Debug
 # cmake --build build --config Debug
-# ./build/Triangle --regset="/Amazon/AzCore/Bootstrap/wait_for_connect=0"
+# ./build/Triangle
 
 cmake_minimum_required(VERSION 3.24)
+
+set(CMAKE_CONFIGURATION_TYPES Debug Release RelWithDebInfo MinSizeRel Profile CACHE STRING "" FORCE)
+
 project(Triangle)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -26,22 +29,22 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(ATOM_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../")
 
-set(ATOM_BUILD_TYPE "profile")
-set(TRIANGLE_BUILD_TYPE "Release")
+set(ATOM_CONFIG "Debug" CACHE STRING "Atom build configuration (Debug, Release, Profile)")
+set_property(CACHE ATOM_CONFIG PROPERTY STRINGS Debug Release Profile)
+string(TOLOWER "${ATOM_CONFIG}" ATOM_CONFIG_LOWER)
 
 if(WIN32)
-    set(LIB_BUILD_DIR "${ATOM_ROOT}/build/windows/lib/${ATOM_BUILD_TYPE}")
-    set(DLL_BUILD_DIR "${ATOM_ROOT}/build/windows/bin/${ATOM_BUILD_TYPE}")
-    set(EXE_DEST_DIR "${CMAKE_CURRENT_BINARY_DIR}")
-endif()
-
-if(MSVC)
-    set(EXE_DEST_DIR "${CMAKE_CURRENT_BINARY_DIR}/${TRIANGLE_BUILD_TYPE}")
+    set(LIB_BUILD_DIR "${ATOM_ROOT}/build/windows/lib/${ATOM_CONFIG_LOWER}")
+    set(DLL_BUILD_DIR "${ATOM_ROOT}/build/windows/bin/${ATOM_CONFIG_LOWER}")
+    set(EXE_DEST_DIR "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>")
 endif()
 
 if(UNIX)
-    set(LIB_BUILD_DIR "${ATOM_ROOT}/build/linux/lib/debug")
-    set(BIN_BUILD_DIR "${ATOM_ROOT}/build/linux/bin/debug")
+    if(NOT CMAKE_BUILD_TYPE)
+        set(CMAKE_BUILD_TYPE Debug CACHE STRING "Choose build type" FORCE)
+    endif()
+    set(LIB_BUILD_DIR "${ATOM_ROOT}/build/linux/lib/${ATOM_CONFIG_LOWER}")
+    set(BIN_BUILD_DIR "${ATOM_ROOT}/build/linux/bin/${ATOM_CONFIG_LOWER}")
     set(EXE_DEST_DIR "${CMAKE_CURRENT_BINARY_DIR}")
 endif()
 
@@ -90,7 +93,7 @@ if(WIN32)
 endif()
 
 if(UNIX)
-     target_include_directories(Triangle PRIVATE
+    target_include_directories(Triangle PRIVATE
         "${ATOM_ROOT}/3rdParty/packages/RapidJSON-1.1.0-rev1-multiplatform/RapidJSON/include"
         "${ATOM_ROOT}/AtomEngine/Framework/AzCore"
         "${ATOM_ROOT}/AtomEngine/Framework/AzCore/Platform/Linux"
@@ -104,7 +107,6 @@ if(UNIX)
         "${ATOM_ROOT}/Atom/Feature/Common/Code/Include"
     )
     target_link_directories(Triangle PRIVATE "${BIN_BUILD_DIR}")
-
     target_link_libraries(Triangle PRIVATE
         AzCore
         AzFramework

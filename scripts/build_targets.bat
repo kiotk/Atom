@@ -30,3 +30,4 @@ cmake --build build/windows --config %BUILD_TYPE% --target AzGameFramework -- /m
 cmake --build build/windows --config %BUILD_TYPE% --target ImGui -- /m:%JOBS%
 cmake --build build/windows --config %BUILD_TYPE% --target ImGui.imguilib -- /m:%JOBS%
 cmake --build build/windows --config %BUILD_TYPE% --target LmbrCentral -- /m:%JOBS%
+cmake --build build/windows --config %BUILD_TYPE% --target Profiler -- /m:%JOBS%

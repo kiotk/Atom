@@ -3,8 +3,9 @@ The repository contains only pure Atom source code,
 all tools, assets, and extras have been stripped out.
 
 ### Option 1:
-1. Download this zip:
-   https://github.com/kiotk/Atom/AssetProcessorTools-Win.zip
+1. Download:
+   https://github.com/kiotk/Atom/releases
+   AssetProcessorTools-Win.zip
 2. Verify the download in PowerShell:
    (Get-FileHash AssetProcessorTools-Win.zip -Algorithm SHA256).Hash.ToLower()
 4. Open the folder AssetProcessorTools

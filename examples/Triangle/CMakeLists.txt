@@ -14,7 +14,7 @@
 
 # Linux
 # cd examples/Triangle
-# cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DATOM_CONFIG=Debug
+# cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DATOM_CONFIG=Debug -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 # cmake --build build --config Debug
 # ./build/Triangle
 
